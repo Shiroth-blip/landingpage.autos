@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autos</title>
+    <link rel="shortcut icon" href="./images/argentina.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+
+    <!-- seccion de autos -->
+    <main>
+        <div class="logo">Autos argentinos</div>
+
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide first">
+                    <div class="yellow"></div>
+                    <div class="black"></div>
+                    <div class="content">
+                        <div class="title">
+                            <div class="small">12</div>
+                            <div class="big"><span>Renault</span></div>
+                        </div>
+                        <div class="image">
+                            <img src="images/renault.png" alt="">
+                        </div>
+                        <div class="specs">
+                            <button>Renault 12<i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="red"></div>
+                    <div class="black"></div>
+                    <div class="content">
+                        <div class="title">
+                            <div class="small">504</div>
+                            <div class="big">Peugeot</div>
+                        </div>
+                        <div class="image">
+                            <img src="images/peugeot504.png" alt="" >
+                        </div>
+                        <div class="specs red-c">
+                            <button class="red-c">Peugeot 504</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="blue"></div>
+                    <div class="black"></div>
+                    <div class="content">
+                        <div class="title">
+                            <div class="small">Ford</div>
+                            <div class="big">Falcon</div>
+                        </div>
+                        <div class="image">
+                            <img src="images/falconazul.png" alt="">
+                        </div>
+                        <div class="specs blue-c">
+                            <button class="blue-c">Ford Falcon <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- circulos -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </main>
+
+    <!-- swiper js cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- Swiper -->
+    <script>
+        var swiper = new Swiper(".swiper", {
+            direction: "vertical",
+            slidesPerView: 1,
+            spaceBetween: 30,
+            mousewheel: true,
+            effect: "coverflow",
+            speed: 2000,
+            coverflowEffect: {
+                rotate: 50,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: true,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+        });
+
+        gsap.from(".first .yellow", {
+            y: -1000,
+            duration: 2
+        })
+        gsap.from(".first .black", {
+            y: 1000,
+            duration: 2
+        })
+        gsap.from(".first img", {
+            x: 1000,
+            duration: 2
+        })
+        gsap.from(".first .small", {
+            y: 100,
+            opacity: 0,
+            delay: 2.1
+        })
+        gsap.from(".first .big span", {
+            y: 100,
+            opacity: 0,
+            stagger: 0.2,
+            delay: 2.1
+        })
+    </script>
+</body>
+</html>
